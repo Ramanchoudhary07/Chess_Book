@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "generates/"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Opening {
+  id         Int         @id @default(autoincrement())
+  name       String      @unique
+  color      Color       @default(white)
+  tags       String[]
+  variations Variation[]
+  createdAt  DateTime    @default(now())
+}
+
+model Variation {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  opening   Opening? @relation(fields: [openingId], references: [id])
+  openingId Int?
+  moves     String
+}
+
+enum Color {
+  white
+  black
+}
